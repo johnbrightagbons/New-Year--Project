@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown to 2027</title>
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <h1 id="main-heading">COUNTDOWN TO 2027</h1>
+
+        <div class="countdown-layout" id="countdown-layout">
+
+            <!-- ANALOGUE AND DIGITAL CLOCK -->
+            <section class="clock-section" id="clock-section">
+
+                <div class="wall-clock">
+
+                    <div class="number number-12">12</div>
+                    <div class="number number-1">1</div>
+                    <div class="number number-2">2</div>
+                    <div class="number number-3">3</div>
+                    <div class="number number-4">4</div>
+                    <div class="number number-5">5</div>
+                    <div class="number number-6">6</div>
+                    <div class="number number-7">7</div>
+                    <div class="number number-8">8</div>
+                    <div class="number number-9">9</div>
+                    <div class="number number-10">10</div>
+                    <div class="number number-11">11</div>
+
+                    <div class="hand hour-hand" id="hour-hand"></div>
+                    <div class="hand minute-hand" id="minute-hand"></div>
+                    <div class="hand second-hand" id="second-hand"></div>
+
+                    <div class="center-dot"></div>
+
+                </div>
+
+                <div class="digital-clock" id="digital-clock">
+                    00:00:00
+                </div>
+
+
+            </section>
+
+            <!-- COUNTDOWN TIMER -->
+            <section class="countdown-section">
+
+
+                <div class="countdown">
+
+                    <div class="time-box">
+                        <span id="days">00</span>
+                        <small>DAYS</small>
+                    </div>
+
+                    <div class="time-box">
+                        <span id="hours">00</span>
+                        <small>HOURS</small>
+                    </div>
+
+                    <div class="time-box">
+                        <span id="minutes">00</span>
+                        <small>MINUTES</small>
+                    </div>
+
+                    <div class="time-box">
+                        <span id="seconds">00</span>
+                        <small>SECONDS</small>
+                    </div>
+
+                </div>
+
+
+            </section>
+
+        </div>
+
+        <!-- NEW YEAR MESSAGE -->
+        <section id="new-year-message" class="new-year-message hidden">
+
+            <h3>Welcome to a New Beginning!</h3>
+
+            <h2 class="wish">HAPPY NEW YEAR!</h2>
+
+            <h1 class="year">2027</h1>
+
+            <p>
+                May this new year bring you happiness, success,
+                good health, peace, and countless blessings.
+            </p>
+
+            <h2 class="celebration-text">
+                CHEERS TO NEW BEGINNINGS! 🥂
+            </h2>
+
+        </section>
+
+        <!-- CELEBRATION SYMBOLS -->
+        <div id="celebration-effects"></div>
+
+        <canvas id="fireworks"></canvas>
+
+        <footer>
+            © 2027. John Bright Agbons. All rights reserved.
+        </footer>
+
+    </main>
+
+    <script src="scripts/scripts.js"></script>
+
+</body>
+</html>

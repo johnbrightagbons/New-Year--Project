@@ -1,0 +1,394 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #090979, #032b13, #f30404);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 30px 15px;
+    transition: background 1.5s ease;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    position: relative;
+    z-index: 2;
+}
+
+#main-heading {
+    font-size: clamp(28px, 5vw, 48px);
+    margin-bottom: 40px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px gold;
+}
+
+.countdown-layout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+    flex-wrap: wrap;
+}
+
+/* CLOCK SECTION */
+
+.clock-section {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.wall-clock {
+    width: 300px;
+    height: 300px;
+    background: white;
+    border: 12px solid gold;
+    border-radius: 50%;
+    position: relative;
+    margin: auto;
+    box-shadow: 0 0 30px gold;
+}
+
+.number {
+    position: absolute;
+    color: #111;
+    font-size: 23px;
+    font-weight: bold;
+    width: 30px;
+    height: 30px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.number-12 { top: 10%; }
+.number-1 { top: 17%; left: 72%; }
+.number-2 { top: 32%; left: 86%; }
+.number-3 { left: 90%; }
+.number-4 { top: 67%; left: 86%; }
+.number-5 { top: 82%; left: 72%; }
+.number-6 { top: 90%; }
+.number-7 { top: 82%; left: 28%; }
+.number-8 { top: 67%; left: 14%; }
+.number-9 { left: 10%; }
+.number-10 { top: 32%; left: 14%; }
+.number-11 { top: 17%; left: 28%; }
+
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom;
+    border-radius: 10px;
+}
+
+.hour-hand {
+    width: 7px;
+    height: 75px;
+    background: #111;
+}
+
+.minute-hand {
+    width: 5px;
+    height: 105px;
+    background: #333;
+}
+
+.second-hand {
+    width: 2px;
+    height: 115px;
+    background: red;
+}
+
+.center-dot {
+    width: 14px;
+    height: 14px;
+    background: gold;
+    border: 2px solid #111;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+}
+
+.digital-clock {
+    margin-top: 20px;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.clock-label {
+    margin-top: 8px;
+    letter-spacing: 3px;
+    color: gold;
+}
+
+/* COUNTDOWN */
+
+.countdown-section h2 {
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(2, 130px);
+    gap: 15px;
+    justify-content: center;
+}
+
+.time-box {
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid gold;
+    border-radius: 12px;
+    padding: 20px 10px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.time-box span {
+    display: block;
+    font-size: 42px;
+    font-weight: bold;
+    color: gold;
+}
+
+.time-box small {
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.countdown-message {
+    margin-top: 25px;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* NEW YEAR MESSAGE */
+
+.new-year-message {
+    display: none;
+    margin: 30px auto;
+    padding: 35px 20px;
+    max-width: 850px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 3px solid gold;
+    border-radius: 25px;
+    box-shadow: 0 0 35px gold;
+    backdrop-filter: blur(8px);
+}
+
+.new-year-message.show-message {
+    display: block;
+    animation: appear 2s ease forwards;
+}
+
+.new-year-message h3 {
+    font-size: clamp(22px, 4vw, 35px);
+    color: white;
+    margin-bottom: 20px;
+}
+
+.wish {
+    font-size: clamp(35px, 8vw, 75px);
+    color: gold;
+    text-shadow: 0 0 15px gold, 0 0 35px orange;
+    animation: glow 1.5s infinite alternate;
+}
+
+.year {
+    font-size: clamp(70px, 15vw, 130px);
+    color: white;
+    text-shadow: 0 0 25px gold;
+    margin: 10px 0;
+}
+
+.new-year-message p {
+    font-size: clamp(16px, 3vw, 22px);
+    line-height: 1.8;
+    margin: 20px auto;
+    max-width: 700px;
+}
+
+.celebration-text {
+    color: gold;
+    font-size: clamp(18px, 4vw, 30px);
+    margin-top: 20px;
+}
+
+/* HIDDEN ELEMENTS */
+
+.hidden {
+    display: none !important;
+}
+
+/* CELEBRATION BACKGROUND */
+
+body.celebration-mode {
+    background:
+        radial-gradient(circle at 15% 20%, #ff0080, transparent 35%),
+        radial-gradient(circle at 85% 20%, #ffcc00, transparent 35%),
+        radial-gradient(circle at 50% 85%, #00c3ff, transparent 40%),
+        linear-gradient(135deg, #16002c, #36004d, #08002e);
+
+    background-size: 200% 200%;
+    animation: backgroundMove 10s ease infinite;
+}
+
+@keyframes backgroundMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px gold;
+        transform: scale(1);
+    }
+
+    to {
+        text-shadow: 0 0 35px orange, 0 0 55px gold;
+        transform: scale(1.05);
+    }
+}
+
+/* FLOATING CELEBRATION SYMBOLS */
+
+#celebration-effects {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.floating-item {
+    position: absolute;
+    bottom: -100px;
+    animation: float-up linear forwards;
+    pointer-events: none;
+    user-select: none;
+}
+
+@keyframes float-up {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.7);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-120vh) rotate(720deg) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* FIREWORKS CANVAS */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 50px;
+    font-size: 20px;
+    opacity: 0.8;
+
+    z-index: 6;
+}
+
+body.celebration-mode footer {
+    color: gold;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+    .countdown-layout {
+        gap: 40px;
+    }
+
+    .wall-clock {
+        width: 250px;
+        height: 250px;
+    }
+
+    .hour-hand { height: 65px; }
+    .minute-hand { height: 85px; }
+    .second-hand { height: 95px; }
+}
+
+@media (max-width: 500px) {
+    #main-heading {
+        margin-bottom: 25px;
+    }
+
+    .countdown {
+        grid-template-columns: repeat(2, 110px);
+    }
+
+    .time-box span {
+        font-size: 32px;
+    }
+
+    .wall-clock {
+        width: 220px;
+        height: 220px;
+    }
+
+    .number {
+        font-size: 18px;
+    }
+
+    .digital-clock {
+        font-size: 26px;
+    }
+
+    .new-year-message {
+        padding: 25px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
