@@ -17,6 +17,7 @@ body {
     overflow-x: hidden;
     padding: 30px 15px;
     transition: background 1.5s ease;
+    padding-bottom: 80px;
 }
 
 .container {
@@ -324,21 +325,24 @@ body.celebration-mode {
 
 /* FOOTER */
 
-/* FOOTER */
-
 footer {
-  background-color: #37474F; /* Gray */
-  color: #FFFFFF;
-  text-align: center;
-  padding: 1rem 2rem;
-  font-family: 'Roboto', sans-serif;
-  font-size: 0.9rem;
-  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #37474F;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 1rem 2rem;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.9rem;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 10;
 }
 
 footer p {
-  margin: 0;
-  line-height: 1.5;
+    margin: 0;
+    line-height: 1.5;
 }
 
 
