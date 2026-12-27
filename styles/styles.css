@@ -327,19 +327,19 @@ body.celebration-mode {
 /* FOOTER */
 
 footer {
-    background-color: #2E7D32;
-    color: #FFFFFF;
-    text-align: center;
-    padding: 1rem 2rem;
-    font-family: 'Roboto', sans-serif;
-    font-size: 0.9rem;
-    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
-
-   
-    position: relative;
-    z-index: 10;
+  background-color: #37474F; /* Gray */
+  color: #FFFFFF;
+  text-align: center;
+  padding: 1rem 2rem;
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.9rem;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
 }
 
+footer p {
+  margin: 0;
+  line-height: 1.5;
+}
 
 
 
