@@ -15,9 +15,8 @@ body {
     align-items: center;
     text-align: center;
     overflow-x: hidden;
-    padding: 30px 15px;
+    padding: 30px 15px 80px;
     transition: background 1.5s ease;
-    padding-bottom: 80px;
 }
 
 .container {
