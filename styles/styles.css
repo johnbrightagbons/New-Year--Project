@@ -324,12 +324,19 @@ body.celebration-mode {
 /* FOOTER */
 
 footer {
-    margin-top: 50px;
-    font-size: 20px;
-    opacity: 0.8;
-
-    z-index: 6;
+  background-color: #2E7D32;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 1rem 2rem;
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.9rem;
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
 }
+
+footer p {
+  margin-bottom: 0;
+}
+
 
 body.celebration-mode footer {
     color: gold;
