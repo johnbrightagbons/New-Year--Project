@@ -75,31 +75,72 @@ function updateClock() {
 // UPDATE COUNTDOWN
 
 function updateCountdown() {
-  const now = Date.now() + timeDifference;
-  const distance = targetDate.getTime() - now;
 
-  if (distance <= 0) {
-    daysElement.textContent = "00";
-    hoursElement.textContent = "00";
-    minutesElement.textContent = "00";
-    secondsElement.textContent = "00";
+    const now = Date.now();
+    const difference = targetDate.getTime() - now;
 
-    startCelebration();
-    return;
-  }
+    // Start the celebration when the countdown reaches zero.
+    if (difference <= 0) {
 
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor(
-    (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
-  );
-  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        daysElement.textContent = "00";
+        hoursElement.textContent = "00";
+        minutesElement.textContent = "00";
+        secondsElement.textContent = "00";
 
-  daysElement.textContent = String(days).padStart(2, "0");
-  hoursElement.textContent = String(hours).padStart(2, "0");
-  minutesElement.textContent = String(minutes).padStart(2, "0");
-  secondsElement.textContent = String(seconds).padStart(2, "0");
+        if (!celebrationStarted) {
+            startCelebration();
+        }
+
+        return;
+    }
+
+    // Calculate remaining time.
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
+
+    // Display the countdown values.
+    daysElement.textContent = String(days).padStart(2, "0");
+    hoursElement.textContent = String(hours).padStart(2, "0");
+    minutesElement.textContent = String(minutes).padStart(2, "0");
+    secondsElement.textContent = String(seconds).padStart(2, "0");
+
+    // Hide each unit when its value reaches zero.
+    updateTimeBox("days-box", days);
+    updateTimeBox("hours-box", hours);
+    updateTimeBox("minutes-box", minutes);
+
 }
+
+
+// Hide a countdown box when its value reaches zero.
+function updateTimeBox(boxId, value) {
+
+    const box = document.getElementById(boxId);
+
+    if (value === 0 && !box.classList.contains("hidden")) {
+
+        box.classList.add("disappearing");
+
+        // Allow the disappearance animation to finish.
+        setTimeout(() => {
+            box.classList.add("hidden");
+        }, 500);
+    }
+}
+
 
 // CELEBRATION SYMBOLS
 
