@@ -403,3 +403,19 @@ footer p {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Smoothly hide countdown units */
+.time-box {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.time-box.disappearing {
+    opacity: 0;
+    transform: scale(0.5);
+    pointer-events: none;
+}
+
+/* Completely remove hidden countdown units */
+.time-box.hidden {
+    display: none;
+}
