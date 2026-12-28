@@ -13,7 +13,7 @@ const secondHand = document.getElementById("second-hand");
 const digitalClock = document.getElementById("digital-clock");
 const celebrationEffects = document.getElementById("celebration-effects");
 
-const targetDate = new Date("2027-01-01T00:00:00+01:00");
+const targetDate = dateNow("00:00:15");
 
 const nigeriaTimeZone = "Africa/Lagos";
 
